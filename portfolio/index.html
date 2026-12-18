@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hariharasudhan portfolio</title>
+<meta name="claude:search" content="A hand-drawn sketchbook-style 3D engineering portfolio on graph paper for a mechanical design and product development engineer. Visitors rotate a live walking quadruped robot model, browse project cards rendered as CAD-style 3D models, open project case-study pages with an interactive 3D viewer, and see skills, workflow, experience timeline, a creative section on lined notebook paper and a contact form. Also known as a personal website, CV site or design portfolio.">
+<meta name="description" content="Hariharasudhan — Mechanical Engineer, Product Design and Development. Robotics, CAD, prototyping and electro-mechanical integration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#home" aria-label="Hariharasudhan, home">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z"/><circle cx="16" cy="16" r="4.5" stroke="#d93a2b"/></svg>
+      Hariharasudhan
+    </a>
+    <button id="menu" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul class="links" id="links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#beyond">Beyond Engineering</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="home" class="band">
+  <canvas id="hero3d" aria-label="Interactive 3D model of a walking quadruped robot. Drag to rotate."></canvas>
+  <div class="hero-in">
+    <div>
+      <h1>Hariharasudhan</h1>
+      <div class="role">Mechanical Engineer | Product Design &amp; Development</div>
+      <p>I design mechanisms, enclosures and robots, and take them from sketch to CAD to working prototype. My work sits where mechanical design meets electronics: walking robots, drones, wearables and machines that do real jobs.</p>
+      <div class="cta">
+        <a class="btn pri" href="#projects">View projects</a>
+        <a class="btn" id="resumeHero" href="assets/Hariharasudhan-Resume.pdf" download>Download resume</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="cap"><b>Quadruped robot, 3 DOF per leg</b>Live model · <span class="ptr">drag to rotate</span><span class="tch">two fingers to rotate</span></div>
+</section>
+
+<main>
+<section id="about" class="band">
+  <div class="wrap">
+    <div>
+      <h2>Ideas into working hardware</h2>
+      <p class="lead">Mechanical Engineer focused on product development, from first concept to tested prototype.</p>
+      <p>I've worked across product design, robotics and electro-mechanical integration: designing leg mechanisms and writing their inverse kinematics, sizing propulsion for a disaster-response drone, packaging electronics into wearable and buckle-sized enclosures, and detailing aluminium and sheet-metal structures ready for the shop floor.</p>
+      <p>I work closely with embedded and electronics teams, so my designs account for boards, wiring, heat and assembly from the start. Time on a press-tool shop floor taught me how parts are really made and inspected.</p>
+      <p>I'm looking for a technical engineering role in design, development and system optimisation, where I can keep building products that move from idea to reality.</p>
+      <div class="interests"><span>Mechanical design</span><span>Robotics</span><span>Product development</span><span>Prototyping</span><span>Electro-mechanical systems</span></div>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<section id="skills" class="band">
+  <div class="wrap">
+    <h2>Technical skills</h2>
+    <p class="lead">The tools and methods I use from concept through validation.</p>
+    <div class="skills" id="skillGrid"></div>
+  </div>
+</section>
+
+<section id="projects" class="band">
+  <div class="wrap">
+    <h2>Featured projects</h2>
+    <p class="lead">Each model below is rendered live in 3D. Open a project for the full case study and an interactive viewer.</p>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section id="workflow" class="band">
+  <div class="wrap">
+    <h2>How I engineer a product</h2>
+    <p class="lead">The same loop runs on every project, from a sheet-metal bracket to a walking robot.</p>
+    <ol class="flow" id="flow"></ol>
+    <p class="loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Improvements go back into the next design revision.</p>
+  </div>
+</section>
+
+<section id="experience" class="band">
+  <div class="wrap">
+    <h2>Professional experience</h2>
+    <p class="lead">Product design, robotics and manufacturing roles.</p>
+    <div class="tl" id="timeline"></div>
+  </div>
+</section>
+
+<section id="beyond" class="band">
+  <div class="wrap">
+    <h2>Beyond engineering</h2>
+    <p class="lead">Before anything becomes CAD, it starts on paper. Sketching, crafting and model making keep my hands and eye sharp.</p>
+    <div class="sheets" id="sheets"></div>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something</h2>
+      <p class="lead">Open to roles in mechanical design, product development and robotics.</p>
+      <div class="ways" id="ways"></div>
+    </div>
+    <form id="cform" novalidate>
+      <label for="cname">Name<input id="cname" name="name" autocomplete="name" required></label>
+      <label for="cemail">Email<input id="cemail" name="email" type="email" autocomplete="email" required></label>
+      <label for="cmsg">Message<textarea id="cmsg" name="message" required></textarea></label>
+      <button class="btn pri" type="submit">Send message</button>
+      <p id="sent" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<section id="detail" class="band" aria-live="polite">
+  <div class="wrap">
+    <a class="back" href="#projects">← All projects</a>
+    <div class="dhead">
+      <div id="dtext"></div>
+      <div class="viewer">
+        <canvas id="view3d" aria-label="Interactive 3D model of the project. Drag to rotate, scroll to zoom."></canvas>
+        <div class="vbar">
+          <button id="vspin" aria-pressed="true">Animate</button>
+          <button id="vedge" aria-pressed="true">CAD edges</button>
+          <button id="vreset">Reset view</button>
+          <small><span class="ptr">Drag to rotate</span><span class="tch">Two fingers to rotate and zoom</span></small>
+        </div>
+      </div>
+    </div>
+    <div class="secs">
+      <nav class="toc" id="toc" aria-label="Sections"></nav>
+      <div id="dbody"></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Hariharasudhan</span><span>Mechanical design · Product development · Robotics</span></div></footer>
+
+<script src="js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/models.js"></script>
+<script src="js/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
