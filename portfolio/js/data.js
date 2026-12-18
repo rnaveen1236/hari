@@ -3,7 +3,10 @@
 window.SITE = {
   name: "Hariharasudhan",
   email: "hariharan6447@gmail.com",
-  linkedin: "", // paste your full LinkedIn URL here, e.g. "https://www.linkedin.com/in/your-handle"
+  // paste your full profile URLs here; empty ones link to the site's home page
+  linkedin: "",  // e.g. "https://www.linkedin.com/in/your-handle"
+  instagram: "", // e.g. "https://www.instagram.com/your-handle"
+  github: "",    // e.g. "https://github.com/your-handle"
   resume: "assets/Hariharasudhan-Resume.pdf",
   location: "Theni, Tamil Nadu"
 };
@@ -123,10 +126,54 @@ window.PROJECTS = [
     outcome: "A manufacturable buckle enclosure validated for fit.", images: [] }
 ];
 
+/* Beyond engineering: clicking a card opens a gallery of its works.
+   Put photos in assets/beyond/ and list them, e.g.
+   works: [{ src: "assets/beyond/sketch-1.jpg", caption: "Pencil study of a gearbox" }] */
 window.BEYOND = [
-  { t: "Drawing and freehand sketching", d: "Pencil studies of objects, mechanisms and people.", art: "pencil" },
-  { t: "Crafting and DIY", d: "Making things at home from paper, wood and whatever is around.", art: "craft" },
-  { t: "Concept visualisation", d: "Turning a vague idea into quick sketches before any CAD.", art: "bulb" },
-  { t: "Model making and fabrication", d: "Small physical models to feel scale and form.", art: "model" },
-  { t: "Form and aesthetics", d: "Exploring shapes, curves and proportions in products.", art: "form" }
+  { t: "Drawing and freehand sketching", d: "Pencil studies of objects, mechanisms and people.", art: "pencil", works: [] },
+  { t: "Crafting and DIY", d: "Making things at home from paper, wood and whatever is around.", art: "craft", works: [] },
+  { t: "Photography", d: "Light, texture and small details, mostly on a phone camera.", art: "camera", works: [] },
+  { t: "Concept visualisation", d: "Turning a vague idea into quick sketches before any CAD.", art: "bulb", works: [] },
+  { t: "Model making and fabrication", d: "Small physical models to feel scale and form.", art: "model", works: [] },
+  { t: "Form and aesthetics", d: "Exploring shapes, curves and proportions in products.", art: "form", works: [] }
+];
+
+/* Blog posts. Newest first. Drafted from the resume: rewrite them in your own words.
+   In body: "## " starts a heading, "- " starts a bullet, anything else is a paragraph. */
+window.POSTS = [
+  { id: "quadruped-ik", title: "Teaching a quadruped to walk: inverse kinematics for a 3-DOF leg", date: "2026-11-20",
+    tags: ["Robotics", "Kinematics"],
+    summary: "How a desired foot position becomes three servo angles, and why leg geometry has to come before the maths.",
+    body: [
+      "Each leg of the quadruped has three joints: hip yaw, hip pitch and knee pitch. To walk, the controller decides where each foot should be, and inverse kinematics turns that position into joint angles.",
+      "## Geometry first",
+      "Before writing any code I fixed the coxa, femur and tibia lengths so the foot's reachable workspace covered the stride I wanted. Changing link lengths later means re-deriving everything, so this step is worth slowing down for.",
+      "## The maths in two steps",
+      "- Hip yaw comes from the foot's angle seen from above.",
+      "- Femur and tibia angles come from the law of cosines in the plane of the leg.",
+      "## From angles to servos",
+      "Every servo has a slightly different zero. A small calibration table of per-joint offsets made the difference between a robot that limps and one that walks straight."
+    ] },
+  { id: "tolerance-stackup", title: "Why the parts didn't fit: a short guide to tolerance stack-up", date: "2026-10-08",
+    tags: ["DFM / DFA", "Enclosures"],
+    summary: "Small dimensional variations add up. A simple stack-up on a slim enclosure shows where clearance really goes.",
+    body: [
+      "On the smart buckle enclosure, the shell, PCB and fasteners each had their own tolerance. Individually they were tiny. Together they decided whether the product closed.",
+      "## Add up the chain",
+      "List every dimension between the two surfaces that must clear, with its tolerance. The worst case is the sum; a statistical estimate is usually smaller but needs more parts in the chain to be reliable.",
+      "## Design for the result",
+      "- Set clearances from the stack-up, not from gut feel.",
+      "- Put adjustment where it is cheap, such as slots or ribs you can trim.",
+      "- Check wall thickness and ribs for moulding at the same time."
+    ] },
+  { id: "press-shop-lessons", title: "What a press-tool shop floor taught a CAD engineer", date: "2026-09-02",
+    tags: ["Manufacturing", "Sheet metal"],
+    summary: "Blanking, bending and inspection up close changed how I draw sheet-metal parts.",
+    body: [
+      "During my internship at a press-tool shop I inspected sheet-metal parts during new product trials and watched progressive tools blank, bend, form and punch them.",
+      "## Lessons I carry into CAD",
+      "- A bend radius on a drawing is a promise the tool has to keep.",
+      "- Holes too close to a bend distort. Leave room.",
+      "- Every dimension you call out is one someone has to measure. Call out what matters."
+    ] }
 ];

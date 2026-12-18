@@ -26,6 +26,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#beyond">Beyond Engineering</a></li>
+      <li><a href="#blog">Blog</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -43,6 +44,7 @@
         <a class="btn" id="resumeHero" href="assets/Hariharasudhan-Resume.pdf" download>Download resume</a>
         <a class="btn" href="#contact">Contact</a>
       </div>
+      <div id="socHero"></div>
     </div>
   </div>
   <div class="cap"><b>Quadruped robot, 3 DOF per leg</b>Live model · <span class="ptr">drag to rotate</span><span class="tch">two fingers to rotate</span></div>
@@ -99,7 +101,7 @@
 <section id="beyond" class="band">
   <div class="wrap">
     <h2>Beyond engineering</h2>
-    <p class="lead">Before anything becomes CAD, it starts on paper. Sketching, crafting and model making keep my hands and eye sharp.</p>
+    <p class="lead">Before anything becomes CAD, it starts on paper. Sketching, crafting, photography and model making keep my hands and eye sharp. Open a page to see the work.</p>
     <div class="sheets" id="sheets"></div>
   </div>
 </section>
@@ -144,7 +146,38 @@
   </div>
 </section>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Hariharasudhan</span><span>Mechanical design · Product development · Robotics</span></div></footer>
+<section id="blog" class="band" aria-live="polite">
+  <div class="wrap">
+    <a class="back" href="#home">← Home</a>
+    <h1 class="ptitle">Workshop notes</h1>
+    <p class="lead">Notes from the bench and the CAD screen: mechanisms, enclosures, robots and what building them taught me.</p>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<section id="post" class="band" aria-live="polite">
+  <div class="wrap">
+    <a class="back" href="#blog">← All posts</a>
+    <article class="article" id="article"></article>
+    <div class="pn" id="postnav"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Hariharasudhan</span><span id="socFoot"></span><span>Mechanical design · Product development · Robotics</span></div></footer>
+
+<dialog id="works" aria-labelledby="wtitle">
+  <div class="whead">
+    <div><h2 id="wtitle"></h2><p id="wdesc"></p></div>
+    <button class="x" id="wclose" aria-label="Close gallery">×</button>
+  </div>
+  <div class="wgrid" id="wgrid"></div>
+  <div class="lb" id="lb" hidden>
+    <button class="x" id="lbclose" aria-label="Back to gallery">×</button>
+    <button class="nav" id="lbprev" aria-label="Previous work">‹</button>
+    <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+    <button class="nav" id="lbnext" aria-label="Next work">›</button>
+  </div>
+</dialog>
 
 <script src="js/data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>

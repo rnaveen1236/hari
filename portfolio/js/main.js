@@ -8,6 +8,38 @@ const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 /* ---------- static content ---------- */
 $("yr").textContent = new Date().getFullYear();
 
+/* faint drifting circles and triangles behind the page */
+{
+  const bg = document.createElement("div");
+  bg.className = "bgshapes"; bg.setAttribute("aria-hidden", "true");
+  const forms = [
+    '<circle cx="50" cy="50" r="42"/>',
+    '<path d="M50 8L92 86H8z"/>',
+    '<circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="20"/>',
+    '<path d="M50 8L92 86H8z"/>',
+    '<rect x="14" y="14" width="72" height="72" rx="6"/>'
+  ];
+  const cols = ["var(--green)", "var(--green)", "var(--pencil)", "var(--red)"];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  let html = "";
+  for (let i = 0; i < 14; i++) {
+    const size = rand(36, 120);
+    html += `<svg viewBox="0 0 100 100" style="left:${rand(-4, 96).toFixed(1)}%;top:${rand(-4, 96).toFixed(1)}%;width:${size.toFixed(0)}px;color:${pick(cols)};--d:${rand(38, 80).toFixed(0)}s;--dl:-${rand(0, 60).toFixed(0)}s;--dx:${rand(-60, 60).toFixed(0)}px;--dy:${rand(-70, 70).toFixed(0)}px;--rot:${rand(-120, 120).toFixed(0)}deg">${pick(forms)}</svg>`;
+  }
+  bg.innerHTML = html;
+  document.body.prepend(bg);
+}
+
+const SOCIAL = [
+  { b: "Instagram", href: S.instagram || "https://www.instagram.com/", i: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>' },
+  { b: "LinkedIn", href: S.linkedin || "https://www.linkedin.com/", i: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>' },
+  { b: "GitHub", href: S.github || "https://github.com/", i: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>' }
+];
+const socialRow = () => `<div class="social">${SOCIAL.map(x => `<a href="${esc(x.href)}" target="_blank" rel="noopener" aria-label="${x.b}" title="${x.b}">${ic(x.i)}</a>`).join("")}</div>`;
+$("socHero").innerHTML = socialRow();
+$("socFoot").innerHTML = socialRow();
+
 $("facts").innerHTML = [
   [P.length, "featured engineering projects"],
   [S_roles(), "roles across product design, robotics and manufacturing"],
@@ -42,16 +74,59 @@ const art = {
   craft: '<path d="M40 150l60-100 60 100z"/><path d="M100 50v100M70 100h60"/><path class="b" d="M30 160h140"/><path class="b" d="M150 40l14 14M164 40l-14 14"/><circle cx="157" cy="47" r="3"/>',
   bulb: '<path d="M100 30a42 42 0 0 0-24 76c6 5 8 12 8 20h32c0-8 2-15 8-20a42 42 0 0 0-24-76z"/><path d="M84 142h32M88 156h24"/><path class="b" d="M100 10v8M150 30l-6 6M50 30l6 6M170 72h-8M30 72h8"/><path class="b" d="M88 96l12-22 12 22"/>',
   model: '<path d="M40 120l60-30 60 30-60 30z"/><path d="M40 120v24l60 30 60-30v-24"/><path d="M100 150v24"/><path class="b" d="M70 80l30-40 30 40"/><path class="b" d="M70 80l30 14 30-14"/>',
+  camera: '<rect x="28" y="62" width="144" height="96" rx="10"/><path d="M70 62l10-18h40l10 18"/><circle cx="100" cy="110" r="30"/><circle class="b" cx="100" cy="110" r="15"/><path class="b" d="M146 80h12"/>',
   form: '<path d="M70 170c-10-40 0-70 10-90s4-40 4-50h32c0 10-6 30 4 50s20 50 10 90z"/><path d="M84 30h32"/><path class="b" d="M40 60c20 10 20 40 0 50M160 60c-20 10-20 40 0 50"/><path class="b" d="M60 182h80"/>'
 };
-const rots = ["-2.5deg", "1.8deg", "-1deg", "2.4deg", "-1.8deg"];
-$("sheets").innerHTML = window.BEYOND.map((b, i) => `<div class="sheet" style="--r:${rots[i % 5]}"><span class="tape"></span><svg viewBox="0 0 200 200" aria-hidden="true">${art[b.art]}</svg><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></div>`).join("");
+const rots = ["-2.5deg", "1.8deg", "-1deg", "2.4deg", "-1.8deg", "1.2deg"];
+$("sheets").innerHTML = window.BEYOND.map((b, i) => `<button type="button" class="sheet" data-i="${i}" style="--r:${rots[i % rots.length]}" aria-haspopup="dialog"><span class="tape"></span><svg viewBox="0 0 200 200" aria-hidden="true">${art[b.art]}</svg><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><span class="peek">${b.works.length ? `See ${b.works.length} work${b.works.length > 1 ? "s" : ""}` : "See works"} →</span></button>`).join("");
+
+/* beyond-engineering gallery */
+{
+  const dlg = $("works"), lb = $("lb");
+  let set = null, at = 0;
+  const open = i => {
+    set = window.BEYOND[i];
+    $("wtitle").textContent = set.t;
+    $("wdesc").textContent = set.d;
+    $("wgrid").innerHTML = set.works.length
+      ? set.works.map((w, k) => `<button type="button" class="wk" data-k="${k}" style="--r:${rots[k % rots.length]}"><img src="${esc(w.src)}" alt="${esc(w.caption || set.t)}" loading="lazy">${w.caption ? `<span>${esc(w.caption)}</span>` : ""}</button>`).join("")
+      : `<div class="wempty"><svg viewBox="0 0 200 200" aria-hidden="true">${art[set.art]}</svg><p>This page of the sketchbook is still being photographed. New work is on its way.</p></div>`;
+    lb.hidden = true;
+    dlg.showModal();
+    $("wgrid").scrollTop = 0;
+  };
+  const show = k => {
+    const n = set.works.length;
+    at = (k + n) % n;
+    const w = set.works[at];
+    $("lbimg").src = w.src;
+    $("lbimg").alt = w.caption || set.t;
+    $("lbcap").textContent = w.caption || "";
+    $("lbprev").hidden = $("lbnext").hidden = n < 2;
+    lb.hidden = false;
+    $("lbclose").focus();
+  };
+  const closeLb = () => { lb.hidden = true; const b = $("wgrid").querySelector(`[data-k="${at}"]`); b && b.focus(); };
+  $("sheets").addEventListener("click", e => { const s = e.target.closest(".sheet"); if (s) open(+s.dataset.i); });
+  $("wgrid").addEventListener("click", e => { const w = e.target.closest(".wk"); if (w) show(+w.dataset.k); });
+  $("wclose").addEventListener("click", () => dlg.close());
+  $("lbclose").addEventListener("click", closeLb);
+  $("lbprev").addEventListener("click", () => show(at - 1));
+  $("lbnext").addEventListener("click", () => show(at + 1));
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("cancel", e => { if (!lb.hidden) { e.preventDefault(); closeLb(); } });
+  dlg.addEventListener("keydown", e => {
+    if (lb.hidden || set.works.length < 2) return;
+    if (e.key === "ArrowLeft") show(at - 1);
+    else if (e.key === "ArrowRight") show(at + 1);
+  });
+}
 
 const ways = [
   { href: "mailto:" + S.email, b: "Email", s: S.email, i: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' },
-  S.linkedin && { href: S.linkedin, b: "LinkedIn", s: S.linkedin.replace(/^https?:\/\/(www\.)?/, ""), i: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>' },
+  ...SOCIAL.map(x => ({ ...x, s: x.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") })),
   { href: S.resume, b: "Resume", s: "Download PDF", i: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', dl: true }
-].filter(Boolean);
+];
 $("ways").innerHTML = ways.map(w => `<a class="way" href="${esc(w.href)}"${w.dl ? " download" : ' target="_blank" rel="noopener"'}>${ic(w.i)}<div><b>${esc(w.b)}</b><span>${esc(w.s)}</span></div></a>`).join("");
 
 $("cform").addEventListener("submit", e => {
@@ -256,6 +331,7 @@ function showProject(id) {
   $("toc").innerHTML = secs.map(([k, t]) => `<a href="#project-${esc(p.id)}" data-s="${k}">${esc(t)}</a>`).join("");
   $("dbody").innerHTML = secs.map(([k, t, h]) => `<div class="sec" id="s-${k}"><h2>${esc(t)}</h2>${h}</div>`).join("") +
     `<div class="pn"><a class="btn" href="#project-${esc(prev.id)}">← ${esc(prev.title)}</a><a class="btn" href="#project-${esc(next.id)}">${esc(next.title)} →</a></div>`;
+  document.body.classList.remove("view-blog", "view-post");
   document.body.classList.add("view-detail");
   document.title = p.title + " · Hariharasudhan";
   if (window._loadModel) window._loadModel(p.model);
@@ -267,23 +343,61 @@ $("toc").addEventListener("click", e => {
   if (s) { e.preventDefault(); $("s-" + s).scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); }
 });
 
+/* ---------- blog ---------- */
+const POSTS = window.POSTS || [];
+const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const readMins = p => Math.max(1, Math.round(p.body.join(" ").split(/\s+/).length / 200));
+$("posts").innerHTML = POSTS.length ? POSTS.map(p => `<a class="post" href="#post-${esc(p.id)}">
+  <div class="meta">${esc(fmtDate(p.date))} · ${readMins(p)} min read</div><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p>
+  <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div><span class="more">Read post →</span></a>`).join("")
+  : `<p class="note">The first posts are on their way.</p>`;
+const renderBody = lines => {
+  let out = "", list = false;
+  lines.forEach(l => {
+    const li = l.startsWith("- ");
+    if (li && !list) { out += "<ul>"; list = true; }
+    if (!li && list) { out += "</ul>"; list = false; }
+    out += li ? `<li>${esc(l.slice(2))}</li>` : l.startsWith("## ") ? `<h2>${esc(l.slice(3))}</h2>` : `<p>${esc(l)}</p>`;
+  });
+  return out + (list ? "</ul>" : "");
+};
+function setView(v) {
+  document.body.classList.remove("view-detail", "view-blog", "view-post");
+  if (v) document.body.classList.add(v);
+  navLinks.forEach(a => a.classList.toggle("on", v === "view-blog" || v === "view-post" ? a.getAttribute("href") === "#blog" : false));
+}
+function showPost(id) {
+  const i = POSTS.findIndex(p => p.id === id), p = POSTS[i];
+  if (!p) return false;
+  $("article").innerHTML = `<div class="meta">${esc(fmtDate(p.date))} · ${readMins(p)} min read</div><h1>${esc(p.title)}</h1>
+    <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div><div class="abody">${renderBody(p.body)}</div>`;
+  const newer = POSTS[i - 1], older = POSTS[i + 1];
+  $("postnav").innerHTML = (newer ? `<a class="btn" href="#post-${esc(newer.id)}">← ${esc(newer.title)}</a>` : "<span></span>") +
+    (older ? `<a class="btn" href="#post-${esc(older.id)}">${esc(older.title)} →</a>` : "");
+  setView("view-post");
+  document.title = p.title + " · Hariharasudhan";
+  scrollTo(0, 0);
+  return true;
+}
+
 function route() {
   const h = location.hash.slice(1);
   if (h.startsWith("project-") && showProject(h.slice(8))) return;
-  const wasDetail = document.body.classList.contains("view-detail");
-  document.body.classList.remove("view-detail");
+  if (h.startsWith("post-") && showPost(h.slice(5))) return;
+  if (h === "blog") { setView("view-blog"); document.title = "Blog · Hariharasudhan"; scrollTo(0, 0); return; }
+  const b = document.body.classList, wasDetail = b.contains("view-detail") || b.contains("view-blog") || b.contains("view-post");
+  setView("");
   document.title = "Hariharasudhan portfolio";
   const el = h && $(h);
   if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: wasDetail || reduced ? "auto" : "smooth" }));
   else if (wasDetail) scrollTo(0, 0);
 }
-addEventListener("hashchange", route);
-route();
-
 /* nav highlight */
 const navLinks = [...document.querySelectorAll(".links a")];
+addEventListener("hashchange", route);
+route();
 const so = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  if (e.isIntersecting && !document.body.matches(".view-blog,.view-post,.view-detail")) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
 }), { rootMargin: "-45% 0px -50% 0px" });
 document.querySelectorAll("#home, main>section").forEach(s => so.observe(s));
 }
